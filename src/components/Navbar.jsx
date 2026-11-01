@@ -31,7 +31,7 @@ function Navbar() {
   ];
 
   return (
-    <nav className="fixed left-0 right-0 top-0 z-50 border-b border-blue/10 bg-green-700/80 backdrop-blur-xl">
+    <nav className="fixed left-0 right-0 top-0 z-50 border-b border-blue/10 bg-violet-800/80 backdrop-blur-xl">
 
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-2.5 lg:px-8">
 
@@ -69,7 +69,7 @@ function Navbar() {
           {/* Get Started */}
           <Link
             to="/register"
-            className="flex items-center gap-2 rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-900/30 transition hover:scale-105"
+            className="flex items-center gap-2 rounded-lg bg-gradient-to-r from-green-600 to-yellow-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-900/30 transition hover:scale-105"
           >
             Get Started
             <ArrowRight size={16} />

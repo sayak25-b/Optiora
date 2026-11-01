@@ -10,7 +10,7 @@ function Logo() {
       <img
         src="/logo.png"
         alt="Optiora Logo"
-        className="h-10 w-10 object-contain shrink-0"
+        className="h-10 w-10 object-contain shrink-0 border-collapse rounded-lg border-2"
       />
 
       <span className="text-[22px] leading-none font-extrabold tracking-tight text-white">
