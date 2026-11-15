@@ -228,7 +228,7 @@ export default function ContactPanel({ isOpen, onClose }) {
                   autoComplete="email"
                   value={formData.email}
                   onChange={handleChange}
-                  placeholder="you@example.com"
+                  placeholder="abc@gmail.com"
                   required
                   className="form-input"
                 />
@@ -249,7 +249,7 @@ export default function ContactPanel({ isOpen, onClose }) {
                   autoComplete="tel"
                   value={formData.phone}
                   onChange={handleChange}
-                  placeholder="+91 XXXXX XXXXX"
+                  placeholder="+91 12345 67890"
                   className="form-input"
                 />
               </div>
@@ -325,7 +325,7 @@ export default function ContactPanel({ isOpen, onClose }) {
             )}
 
             {/* Submit button */}
-            <button type="submit" className="primary-button w-full py-3.5">
+            <button type="submit" className="primary-button w-full py-3.5 ">
               Send Message
               <Send size={17} />
             </button>
