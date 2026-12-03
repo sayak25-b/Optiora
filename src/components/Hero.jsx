@@ -272,14 +272,27 @@ function Hero() {
       id="home"
       className="relative isolate overflow-hidden bg-[#F8FAFC] pt-28 sm:pt-32"
     >
+      <video
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover opacity-35"
+        autoPlay
+        loop
+        muted
+        playsInline
+        poster="/images/hero-bg.jpg"
+        aria-hidden="true"
+      >
+        <source src="/videos/hero1.mp4" type="video/mp4" />
+      </video>
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-white/60" />
+
       {/* Soft background gradients */}
-      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 z-[2] overflow-hidden">
         <div className="absolute -right-20 top-10 h-[480px] w-[480px] rounded-full bg-cyan-200/30 blur-[110px]" />
         <div className="absolute right-1/4 top-20 h-[400px] w-[400px] rounded-full bg-violet-200/30 blur-[120px]" />
         <div className="absolute -left-40 bottom-10 h-[350px] w-[350px] rounded-full bg-sky-100/70 blur-[100px]" />
       </div>
 
-      <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 pb-16 sm:px-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-10 lg:px-8 lg:pb-24">
+      <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-16 px-5 pb-16 sm:px-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-10 lg:px-8 lg:pb-24">
         {/* Left: Hero text */}
         <div className="relative z-10 max-w-2xl">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-sky-100 bg-white/80 px-4 py-2 shadow-sm">
@@ -362,7 +375,7 @@ function Hero() {
       </div>
 
       {/* Bottom metrics strip */}
-      <div className="mx-auto max-w-6xl px-5 pb-12 sm:px-8 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-6xl px-5 pb-12 sm:px-8 lg:px-8">
         <div className="grid grid-cols-2 gap-3 rounded-3xl border border-white bg-white/90 p-4 shadow-[0_15px_50px_-25px_rgba(15,23,42,0.15)] backdrop-blur-xl sm:grid-cols-3 sm:p-5 lg:grid-cols-5">
           {[
             {
