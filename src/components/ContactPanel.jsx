@@ -96,6 +96,14 @@ export default function ContactPanel({ isOpen, onClose }) {
         aria-labelledby="contact-heading"
         className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto border-l border-slate-200 bg-[#F8FAFC] shadow-2xl sm:w-[85%] lg:w-[650px]"
       >
+        {/* Optiora logo background */}
+        <img
+          src="/logo.png"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 object-contain opacity-[0.035]"
+        />
+
         {/* Decorative accent */}
         <div className="pointer-events-none absolute right-0 top-0 h-72 w-72 rounded-full bg-cyan-100/70 blur-3xl" />
         <div className="pointer-events-none absolute left-0 top-1/3 h-56 w-56 rounded-full bg-violet-100/50 blur-3xl" />

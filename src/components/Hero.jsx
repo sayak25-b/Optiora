@@ -124,7 +124,7 @@ function DashboardPreview() {
           <div className="min-w-0">
             <div className="mb-4">
               <p className="text-base font-bold text-slate-900 sm:text-lg">
-                Good morning! 👋
+                Good morning , Ritam! 👋
               </p>
               <p className="mt-1 text-[11px] text-slate-500 sm:text-xs">
                 Here's what's happening with your business.

@@ -33,7 +33,7 @@ export default function Login() {
     <div
       className="relative min-h-screen overflow-hidden bg-cover bg-center px-4 py-8 text-white"
       style={{
-        backgroundImage: "url('/images/login-bg.jpg')",
+        backgroundImage: "url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSC2DFhQWG7ZwZ_Xr0EE39wXhezUye9I1vHh2zPcxCjQ54atZKOZ_zRiMMm&s=10')",
       }}
     >
       {/* ================= BACKGROUND OVERLAY ================= */}

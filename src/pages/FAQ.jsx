@@ -168,17 +168,17 @@ const faqData = [
 
 function FAQItem({ question, answer, isOpen, onClick }) {
   return (
-    <div className="border-b border-white/10">
+    <div className="border-b border-slate-200">
       <button
         onClick={onClick}
         className="flex w-full items-center justify-between gap-6 py-5 text-left"
       >
-        <span className="text-sm font-medium text-white sm:text-base">
+        <span className="text-sm font-medium text-slate-900 sm:text-base">
           {question}
         </span>
 
         <span
-          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-cyan-400 transition-transform duration-300 ${
+          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-cyan-600 transition-transform duration-300 ${
             isOpen ? "rotate-180" : ""
           }`}
         >
@@ -194,7 +194,7 @@ function FAQItem({ question, answer, isOpen, onClick }) {
         }`}
       >
         <div className="overflow-hidden">
-          <p className="max-w-3xl pr-10 text-sm leading-7 text-slate-400">
+          <p className="max-w-3xl pr-10 text-sm leading-7 text-slate-600">
             {answer}
           </p>
         </div>
@@ -227,24 +227,21 @@ function FAQ() {
     .filter((section) => section.questions.length > 0);
 
   return (
-    <div
-  className="relative min-h-screen bg-cover bg-center bg-fixed text-white"
-  style={{ backgroundImage: "url('/images/faq-bg.jpg')" }}
->
+    <div className="relative min-h-screen bg-slate-50 text-slate-900">
   {/* Background overlay */}
-  <div className="pointer-events-none fixed inset-0 z-0 bg-[#030712]/80" />
+  <div className="pointer-events-none fixed inset-0 z-0 bg-[linear-gradient(180deg,#ffffff_0%,#f8fafc_55%,#eef6f8_100%)]" />
 
   {/* Background Glow */}
   <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-    <div className="absolute left-1/4 top-0 h-96 w-96 rounded-full bg-cyan-400/10 blur-[140px]" />
-    <div className="absolute right-0 top-1/3 h-96 w-96 rounded-full bg-violet-500/10 blur-[140px]" />
+    <div className="absolute left-1/4 top-0 h-96 w-96 rounded-full bg-cyan-200/30 blur-[140px]" />
+    <div className="absolute right-0 top-1/3 h-96 w-96 rounded-full bg-violet-200/20 blur-[140px]" />
   </div>
 
   {/* All page content */}
   <div className="relative z-10">
 
       {/* Header */}
-      <header className="relative z-10 border-b border-white/10 bg-[#030712]/80 backdrop-blur-xl">
+      <header className="relative z-10 border-b border-slate-200 bg-white/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-8">
 
           
@@ -258,7 +255,7 @@ function FAQ() {
 
           <Link
             to="/"
-            className="flex items-center gap-2 text-sm text-slate-400 transition hover:text-white"
+            className="flex items-center gap-2 text-sm text-slate-600 transition hover:text-cyan-700"
           >
             <ArrowLeft size={16} />
             Back to Home
@@ -273,11 +270,11 @@ function FAQ() {
         <section className="px-6 pb-12 pt-20 lg:px-8">
           <div className="mx-auto max-w-5xl text-center">
 
-            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-cyan-400/20 bg-cyan-400/10">
-              <HelpCircle className="text-cyan-400" size={30} />
+            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-cyan-200 bg-cyan-50">
+              <HelpCircle className="text-cyan-600" size={30} />
             </div>
 
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-cyan-400">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-cyan-700">
               Help Center
             </p>
 
@@ -288,7 +285,7 @@ function FAQ() {
               </span>
             </h1>
 
-            <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
+            <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">
               Find answers about Optiora, AI-powered analytics,
               predictions, business insights, security, pricing,
               and more.
@@ -307,7 +304,7 @@ function FAQ() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search your question..."
-                  className="w-full rounded-2xl border border-white/10 bg-white/[0.04] py-4 pl-12 pr-5 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-400/40 focus:bg-white/[0.06]"
+                  className="w-full rounded-2xl border border-slate-200 bg-white py-4 pl-12 pr-5 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100"
                 />
               </div>
             </div>
@@ -328,8 +325,8 @@ function FAQ() {
                 }}
                 className={`rounded-full border px-4 py-2 text-xs font-medium transition ${
                   activeCategory === category
-                    ? "border-cyan-400/40 bg-cyan-400/10 text-cyan-400"
-                    : "border-white/10 bg-white/[0.03] text-slate-400 hover:border-white/20 hover:text-white"
+                    ? "border-cyan-300 bg-cyan-50 text-cyan-700"
+                    : "border-slate-200 bg-white text-slate-600 hover:border-cyan-300 hover:text-cyan-700"
                 }`}
               >
                 {category}
@@ -347,12 +344,12 @@ function FAQ() {
               filteredData.map((section) => (
                 <div
                   key={section.category}
-                  className="mb-8 overflow-hidden rounded-3xl border border-white/10 bg-[#080d18]/70 p-6 shadow-xl backdrop-blur-md sm:p-8"
+                  className="mb-8 overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_12px_40px_rgba(15,23,42,0.06)] sm:p-8"
                 >
                   <div className="mb-4 flex items-center gap-3">
                     <div className="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.8)]" />
 
-                    <h2 className="text-lg font-semibold text-white">
+                    <h2 className="text-lg font-semibold text-slate-900">
                       {section.category}
                     </h2>
                   </div>
@@ -379,13 +376,13 @@ function FAQ() {
                 </div>
               ))
             ) : (
-              <div className="rounded-3xl border border-white/10 bg-[#080d18] px-6 py-16 text-center">
+              <div className="rounded-3xl border border-slate-200 bg-white px-6 py-16 text-center">
                 <Search
                   className="mx-auto mb-4 text-slate-600"
                   size={35}
                 />
 
-                <h2 className="text-lg font-semibold text-white">
+                <h2 className="text-lg font-semibold text-slate-900">
                   No questions found
                 </h2>
 
@@ -399,10 +396,10 @@ function FAQ() {
         </section>
 
         {/* Still Need Help */}
-        <section className="border-t border-white/10 px-6 py-20 lg:px-8">
+        <section className="border-t border-slate-200 px-6 py-20 lg:px-8">
           <div className="mx-auto max-w-5xl">
 
-            <div className="relative overflow-hidden rounded-3xl border border-cyan-400/20 bg-gradient-to-br from-cyan-400/10 via-[#08111e] to-[#030712] p-8 sm:p-12">
+            <div className="relative overflow-hidden rounded-3xl border border-cyan-200 bg-gradient-to-br from-cyan-50 via-white to-sky-50 p-8 sm:p-12">
 
               <div className="absolute -right-20 -top-20 h-60 w-60 rounded-full bg-cyan-400/10 blur-[90px]" />
 
@@ -416,11 +413,11 @@ function FAQ() {
                     />
                   </div>
 
-                  <h2 className="text-2xl font-bold text-white">
+                  <h2 className="text-2xl font-bold text-slate-900">
                     Still have questions?
                   </h2>
 
-                  <p className="mt-2 max-w-lg text-sm leading-6 text-slate-400">
+                  <p className="mt-2 max-w-lg text-sm leading-6 text-slate-600">
                     Can't find what you're looking for?
                     Contact the Optiora team and we'll be happy
                     to help.
@@ -429,7 +426,7 @@ function FAQ() {
 
                 <Link
                   to="/"
-                  className="inline-flex items-center rounded-xl bg-cyan-400 px-5 py-3 text-sm font-semibold text-[#030712] transition hover:bg-cyan-300"
+                  className="inline-flex items-center rounded-xl bg-cyan-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-cyan-700"
                 >
                   Contact Us
                 </Link>
@@ -443,23 +440,23 @@ function FAQ() {
       </main>
 
       {/* Footer */}
-      <footer className="relative z-10 border-t border-white/10 px-6 py-8 lg:px-8 ">
+      <footer className="relative z-10 border-t border-slate-200 bg-white px-6 py-8 lg:px-8 ">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 text-xs text-slate-500 sm:flex-row">
-          <p className="text-cyan-400">
+          <p className="text-slate-500">
             © 2026 Optiora. All rights reserved.
           </p>
 
           <div className="flex gap-5">
             <Link
               to="/privacy-policy"
-              className="transition hover:text-white text-cyan-400"
+              className="transition hover:text-cyan-700 text-cyan-600"
             >
               Privacy Policy
             </Link>
 
             <Link
               to="/terms"
-              className="transition hover:text-white  text-cyan-400"
+              className="transition hover:text-cyan-700 text-cyan-600"
             >
               Terms of Service
             </Link>

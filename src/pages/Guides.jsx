@@ -20,7 +20,7 @@ import {
 
 function SalesDashboardVisual() {
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-cyan-400/20 bg-[#07111f] p-4 shadow-2xl shadow-cyan-500/5 sm:p-5">
+    <div className="relative overflow-hidden rounded-3xl border border-cyan-200 bg-white p-4 shadow-xl shadow-slate-200/60 sm:p-5">
 
       {/* Glow */}
       <div className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-cyan-400/10 blur-[90px]" />
@@ -29,12 +29,12 @@ function SalesDashboardVisual() {
       <div className="relative mb-4 flex items-center justify-between">
         <div>
           <p className="text-[10px] text-slate-500">Optiora</p>
-          <h3 className="text-sm font-semibold text-white">
+          <h3 className="text-sm font-semibold text-slate-900">
             Sales Analytics
           </h3>
         </div>
 
-        <div className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-[10px] text-slate-400">
+        <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[10px] text-slate-600">
           Jan 1 – Mar 31
         </div>
       </div>
@@ -42,9 +42,9 @@ function SalesDashboardVisual() {
       {/* Metrics */}
       <div className="relative grid grid-cols-2 gap-3 sm:grid-cols-3">
 
-        <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
           <p className="text-[9px] text-slate-500">Total Sales</p>
-          <p className="mt-1 text-lg font-bold text-white">
+          <p className="mt-1 text-lg font-bold text-slate-900">
             ₹24,680
           </p>
           <p className="mt-1 text-[9px] text-cyan-400">
@@ -52,9 +52,9 @@ function SalesDashboardVisual() {
           </p>
         </div>
 
-        <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
           <p className="text-[9px] text-slate-500">Total Orders</p>
-          <p className="mt-1 text-lg font-bold text-white">
+          <p className="mt-1 text-lg font-bold text-slate-900">
             1,248
           </p>
           <p className="mt-1 text-[9px] text-cyan-400">
@@ -62,11 +62,11 @@ function SalesDashboardVisual() {
           </p>
         </div>
 
-        <div className="hidden rounded-xl border border-white/10 bg-white/[0.03] p-3 sm:block">
+        <div className="hidden rounded-xl border border-slate-200 bg-slate-50 p-3 sm:block">
           <p className="text-[9px] text-slate-500">
             Avg. Order Value
           </p>
-          <p className="mt-1 text-lg font-bold text-white">
+          <p className="mt-1 text-lg font-bold text-slate-900">
             ₹19.80
           </p>
           <p className="mt-1 text-[9px] text-cyan-400">
@@ -76,14 +76,14 @@ function SalesDashboardVisual() {
       </div>
 
       {/* Chart */}
-      <div className="relative mt-3 rounded-xl border border-white/10 bg-white/[0.03] p-4">
+      <div className="relative mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
 
         <div className="mb-3 flex items-center justify-between">
           <div>
             <p className="text-[10px] text-slate-500">
               Revenue Growth
             </p>
-            <p className="text-sm font-semibold text-white">
+            <p className="text-sm font-semibold text-slate-900">
               ₹24,680
             </p>
           </div>
@@ -98,10 +98,10 @@ function SalesDashboardVisual() {
 
           {/* Grid */}
           <div className="absolute inset-0 flex flex-col justify-between">
-            <div className="border-t border-white/5" />
-            <div className="border-t border-white/5" />
-            <div className="border-t border-white/5" />
-            <div className="border-t border-white/5" />
+            <div className="border-t border-slate-200" />
+            <div className="border-t border-slate-200" />
+            <div className="border-t border-slate-200" />
+            <div className="border-t border-slate-200" />
           </div>
 
           {/* SVG Chart */}
@@ -157,7 +157,7 @@ function SalesDashboardVisual() {
       {/* Bottom Cards */}
       <div className="relative mt-3 grid grid-cols-2 gap-3">
 
-        <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
           <div className="flex items-center justify-between">
             <p className="text-[9px] text-slate-500">
               Top Products
@@ -171,30 +171,30 @@ function SalesDashboardVisual() {
 
           <div className="mt-3 space-y-2">
             <div className="flex items-center justify-between text-[9px]">
-              <span className="text-slate-400">
+              <span className="text-slate-600">
                 Electronics
               </span>
-              <span className="text-white">42%</span>
+              <span className="text-slate-900">42%</span>
             </div>
 
-            <div className="h-1 rounded-full bg-white/5">
+            <div className="h-1 rounded-full bg-slate-200">
               <div className="h-full w-[42%] rounded-full bg-cyan-400" />
             </div>
 
             <div className="flex items-center justify-between text-[9px]">
-              <span className="text-slate-400">
+              <span className="text-slate-600">
                 Clothing
               </span>
-              <span className="text-white">24%</span>
+              <span className="text-slate-900">24%</span>
             </div>
 
-            <div className="h-1 rounded-full bg-white/5">
+            <div className="h-1 rounded-full bg-slate-200">
               <div className="h-full w-[24%] rounded-full bg-cyan-400/70" />
             </div>
           </div>
         </div>
 
-        <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
           <div className="flex items-center justify-between">
             <p className="text-[9px] text-slate-500">
               Conversion Rate
@@ -206,7 +206,7 @@ function SalesDashboardVisual() {
             />
           </div>
 
-          <p className="mt-3 text-xl font-bold text-white">
+          <p className="mt-3 text-xl font-bold text-slate-900">
             3.4%
           </p>
 
@@ -226,7 +226,7 @@ function Step({ number, icon: Icon, title, children }) {
 
       <div className="flex gap-4">
 
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cyan-400 text-sm font-bold text-[#030712] shadow-lg shadow-cyan-400/20">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cyan-600 text-sm font-bold text-white shadow-lg shadow-cyan-600/20">
           {number}
         </div>
 
@@ -238,12 +238,12 @@ function Step({ number, icon: Icon, title, children }) {
               className="text-cyan-400"
             />
 
-            <h3 className="text-lg font-semibold text-white">
+            <h3 className="text-lg font-semibold text-slate-900">
               {title}
             </h3>
           </div>
 
-          <div className="mt-3 text-sm leading-7 text-slate-400">
+          <div className="mt-3 text-sm leading-7 text-slate-600">
             {children}
           </div>
 
@@ -272,16 +272,16 @@ function Guides() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#030712] text-white">
+    <div className="min-h-screen bg-slate-50 text-slate-900">
 
       {/* Background */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute left-1/4 top-0 h-96 w-96 rounded-full bg-cyan-400/10 blur-[140px]" />
-        <div className="absolute right-0 top-1/3 h-96 w-96 rounded-full bg-violet-500/10 blur-[140px]" />
+        <div className="absolute left-1/4 top-0 h-96 w-96 rounded-full bg-cyan-200/30 blur-[140px]" />
+        <div className="absolute right-0 top-1/3 h-96 w-96 rounded-full bg-violet-200/20 blur-[140px]" />
       </div>
 
       {/* Navbar */}
-      <header className="fixed left-0 right-0 top-0 z-50 border-b border-white/10 bg-[#030712]/80 backdrop-blur-xl">
+      <header className="fixed left-0 right-0 top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
 
           <Link
@@ -299,38 +299,38 @@ function Guides() {
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-7 text-sm text-slate-400 md:flex">
+          <nav className="hidden items-center gap-7 text-sm text-slate-600 md:flex">
             <Link
               to="/"
-              className="transition hover:text-white"
+              className="transition hover:text-cyan-700"
             >
               Home
             </Link>
 
             <a
               href="/#product"
-              className="transition hover:text-white"
+              className="transition hover:text-cyan-700"
             >
               Product
             </a>
 
             <a
               href="/#pricing"
-              className="transition hover:text-white"
+              className="transition hover:text-cyan-700"
             >
               Pricing
             </a>
 
             <Link
               to="/blog"
-              className="transition hover:text-white"
+              className="transition hover:text-cyan-700"
             >
               Blog
             </Link>
 
             <Link
               to="/faq"
-              className="transition hover:text-white"
+              className="transition hover:text-cyan-700"
             >
               FAQ
             </Link>
@@ -340,14 +340,14 @@ function Guides() {
 
             <Link
               to="/login"
-              className="rounded-xl border border-cyan-400/40 px-4 py-2 text-xs font-medium text-white transition hover:bg-cyan-400/10"
+              className="rounded-xl border border-cyan-300 px-4 py-2 text-xs font-medium text-slate-700 transition hover:bg-cyan-50"
             >
               Login
             </Link>
 
             <Link
               to="/register"
-              className="rounded-xl bg-cyan-400 px-4 py-2 text-xs font-semibold text-[#030712] transition hover:bg-cyan-300"
+              className="rounded-xl bg-cyan-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-cyan-700"
             >
               Get Started
             </Link>
@@ -360,13 +360,13 @@ function Guides() {
       <main className="relative z-10 pt-[73px]">
 
         {/* Hero */}
-        <section className="border-b border-white/10 px-6 py-14 lg:px-8 lg:py-20">
+        <section className="border-b border-slate-200 bg-white px-6 py-14 lg:px-8 lg:py-20">
 
           <div className="mx-auto max-w-7xl">
 
             <Link
               to="/guides"
-              className="mb-8 inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-cyan-400"
+              className="mb-8 inline-flex items-center gap-2 text-sm text-slate-600 transition hover:text-cyan-700"
             >
               <ArrowLeft size={16} />
               Back to Guides
@@ -377,7 +377,7 @@ function Guides() {
               {/* Hero Text */}
               <div>
 
-                <div className="mb-5 inline-flex rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-2 text-xs font-medium text-cyan-400">
+                <div className="mb-5 inline-flex rounded-full border border-cyan-200 bg-cyan-50 px-4 py-2 text-xs font-medium text-cyan-700">
                   Sales & Revenue
                 </div>
 
@@ -388,13 +388,13 @@ function Guides() {
                   </span>
                 </h1>
 
-                <p className="mt-6 max-w-xl text-sm leading-7 text-slate-400 sm:text-base">
+                <p className="mt-6 max-w-xl text-sm leading-7 text-slate-600 sm:text-base">
                   Learn how to use Optiora's analytics to identify
                   sales trends, compare periods, and understand
                   your business performance.
                 </p>
 
-                <div className="mt-7 flex flex-wrap items-center gap-5 text-xs text-slate-400">
+                <div className="mt-7 flex flex-wrap items-center gap-5 text-xs text-slate-600">
 
                   <div className="flex items-center gap-2">
                     <Clock3
@@ -404,7 +404,7 @@ function Guides() {
                     5 min read
                   </div>
 
-                  <div className="h-4 w-px bg-white/10" />
+                  <div className="h-4 w-px bg-slate-200" />
 
                   <div className="flex items-center gap-2">
                     <BarChart3
@@ -449,8 +449,8 @@ function Guides() {
                       href={`#section-${index}`}
                       className={`group flex items-center gap-3 rounded-lg px-3 py-2.5 text-xs transition ${
                         index === 0
-                          ? "border-l-2 border-cyan-400 bg-cyan-400/10 text-cyan-400"
-                          : "text-slate-500 hover:bg-white/[0.03] hover:text-white"
+                          ? "border-l-2 border-cyan-500 bg-cyan-50 text-cyan-700"
+                          : "text-slate-500 hover:bg-white hover:text-slate-900"
                       }`}
                     >
                       {index === 0 ? (
@@ -478,18 +478,18 @@ function Guides() {
                 className="scroll-mt-28"
               >
 
-                <h2 className="text-2xl font-bold text-white">
+                <h2 className="text-2xl font-bold text-slate-900">
                   Introduction
                 </h2>
 
-                <p className="mt-4 text-sm leading-7 text-slate-400">
+                <p className="mt-4 text-sm leading-7 text-slate-600">
                   Your sales data tells a story. With Optiora,
                   you can easily track your sales performance,
                   spot trends, and make smarter business
                   decisions.
                 </p>
 
-                <p className="mt-4 text-sm leading-7 text-slate-400">
+                <p className="mt-4 text-sm leading-7 text-slate-600">
                   This guide will show you how to analyze your
                   sales data step by step using the Optiora
                   analytics dashboard.
@@ -522,15 +522,15 @@ function Guides() {
                       orders, and key metrics.
                     </p>
 
-                    <div className="mt-5 rounded-xl border border-cyan-400/10 bg-cyan-400/[0.04] p-4">
+                    <div className="mt-5 rounded-xl border border-cyan-200 bg-cyan-50 p-4">
                       <div className="flex gap-3">
                         <Info
                           size={18}
                           className="mt-0.5 shrink-0 text-cyan-400"
                         />
 
-                        <p className="text-xs leading-6 text-slate-400">
-                          <span className="font-semibold text-white">
+                        <p className="text-xs leading-6 text-slate-600">
+                          <span className="font-semibold text-slate-900">
                             Tip:
                           </span>{" "}
                           Make sure your latest sales data has
@@ -559,7 +559,7 @@ function Guides() {
                       performance dashboard.
                     </p>
 
-                    <div className="mt-5 rounded-2xl border border-white/10 bg-[#080d18] p-5">
+                    <div className="mt-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
 
                       <div className="flex items-center gap-4">
 
@@ -571,7 +571,7 @@ function Guides() {
                         </div>
 
                         <div>
-                          <p className="text-sm font-semibold text-white">
+                          <p className="text-sm font-semibold text-slate-900">
                             Sales
                           </p>
 
@@ -621,8 +621,8 @@ function Guides() {
                             key={range}
                             className={`rounded-lg border px-4 py-2 text-xs font-medium ${
                               range === "3M"
-                                ? "border-cyan-400/30 bg-cyan-400/10 text-cyan-400"
-                                : "border-white/10 bg-white/[0.03] text-slate-500"
+                                ? "border-cyan-300 bg-cyan-50 text-cyan-700"
+                                : "border-slate-200 bg-white text-slate-500"
                             }`}
                           >
                             {range}
@@ -661,13 +661,13 @@ function Guides() {
 
                     <div className="mt-6 grid gap-3 sm:grid-cols-3">
 
-                      <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+                      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
                         <TrendingUp
                           size={18}
                           className="text-cyan-400"
                         />
 
-                        <p className="mt-3 text-sm font-semibold text-white">
+                        <p className="mt-3 text-sm font-semibold text-slate-900">
                           Sales Trends
                         </p>
 
@@ -676,13 +676,13 @@ function Guides() {
                         </p>
                       </div>
 
-                      <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+                      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
                         <Package
                           size={18}
                           className="text-cyan-400"
                         />
 
-                        <p className="mt-3 text-sm font-semibold text-white">
+                        <p className="mt-3 text-sm font-semibold text-slate-900">
                           Products
                         </p>
 
@@ -691,13 +691,13 @@ function Guides() {
                         </p>
                       </div>
 
-                      <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+                      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
                         <ShoppingCart
                           size={18}
                           className="text-cyan-400"
                         />
 
-                        <p className="mt-3 text-sm font-semibold text-white">
+                        <p className="mt-3 text-sm font-semibold text-slate-900">
                           Orders
                         </p>
 
@@ -716,7 +716,7 @@ function Guides() {
                   className="scroll-mt-28"
                 >
 
-                  <div className="relative overflow-hidden rounded-2xl border border-cyan-400/30 bg-gradient-to-br from-cyan-400/10 via-[#08111e] to-[#030712] p-6 sm:p-8">
+                  <div className="relative overflow-hidden rounded-2xl border border-cyan-200 bg-gradient-to-br from-cyan-50 via-white to-sky-50 p-6 sm:p-8">
 
                     <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-cyan-400/10 blur-[70px]" />
 
@@ -731,7 +731,7 @@ function Guides() {
                           />
                         </div>
 
-                        <h2 className="text-xl font-bold text-white">
+                        <h2 className="text-xl font-bold text-slate-900">
                           Key Takeaways
                         </h2>
 
@@ -754,7 +754,7 @@ function Guides() {
                               className="shrink-0 text-cyan-400"
                             />
 
-                            <span className="text-sm text-slate-300">
+                            <span className="text-sm text-slate-700">
                               {item}
                             </span>
                           </div>
@@ -778,9 +778,9 @@ function Guides() {
               <div className="sticky top-28 space-y-5">
 
                 {/* Table of Contents */}
-                <div className="rounded-2xl border border-white/10 bg-[#080d18]/80 p-5">
+                <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
 
-                  <h3 className="text-sm font-semibold text-white">
+                  <h3 className="text-sm font-semibold text-slate-900">
                     Table of Contents
                   </h3>
 
@@ -803,9 +803,9 @@ function Guides() {
                 </div>
 
                 {/* Related Guides */}
-                <div className="rounded-2xl border border-white/10 bg-[#080d18]/80 p-5">
+                <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
 
-                  <h3 className="text-sm font-semibold text-white">
+                  <h3 className="text-sm font-semibold text-slate-900">
                     Related Guides
                   </h3>
 
@@ -815,7 +815,7 @@ function Guides() {
                       <Link
                         key={guide}
                         to="/guides"
-                        className="group flex items-center gap-3 rounded-xl p-2 transition hover:bg-white/[0.04]"
+                        className="group flex items-center gap-3 rounded-xl p-2 transition hover:bg-slate-50"
                       >
 
                         <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-cyan-400/10">
@@ -825,7 +825,7 @@ function Guides() {
                           />
                         </div>
 
-                        <span className="text-xs leading-5 text-slate-400 transition group-hover:text-white">
+                        <span className="text-xs leading-5 text-slate-600 transition group-hover:text-slate-900">
                           {guide}
                         </span>
 
@@ -847,7 +847,7 @@ function Guides() {
       </main>
 
       {/* Footer */}
-      <footer className="relative z-10 border-t border-white/10 px-6 py-8 lg:px-8">
+      <footer className="relative z-10 border-t border-slate-200 bg-white px-6 py-8 lg:px-8">
 
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 text-xs text-slate-500 sm:flex-row">
 
@@ -859,14 +859,14 @@ function Guides() {
 
             <Link
               to="/privacy-policy"
-              className="transition hover:text-white"
+              className="transition hover:text-cyan-700"
             >
               Privacy Policy
             </Link>
 
             <Link
               to="/terms"
-              className="transition hover:text-white"
+              className="transition hover:text-cyan-700"
             >
               Terms of Service
             </Link>

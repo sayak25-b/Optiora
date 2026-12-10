@@ -112,7 +112,7 @@ function DashboardPreview() {
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <h3 className="text-xl font-bold text-slate-900 sm:text-2xl">
-                      Good morning 👋
+                      Good morning , Ritam!👋
                     </h3>
                     <p className="mt-1 text-sm text-slate-500">
                       Here's an overview of your business performance.
