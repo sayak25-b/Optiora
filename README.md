@@ -47,3 +47,10 @@ src/
   smooth-scroll to their matching section anchors.
 - Mobile menu, hover states, and card animations are pure CSS/Tailwind (no extra animation libs).
 - Sales chart uses Recharts; all other sparklines/gauges are hand-drawn SVG.
+
+## Temporary authentication demo
+- Use **Admin Control** in the top utility bar to open the login page. The temporary admin login is `optioraofficial@gmail.com` / `20260000`.
+- After any successful login, including admin login, the browser redirects to `https://optiora-puce.vercel.app`.
+- The admin can review, edit, change roles, and delete registered accounts at `/admin`. Accounts registered at `/register` are regular users.
+- Credentials and sessions are stored in that browser's localStorage. User passwords are PBKDF2-hashed, but the configured admin password is included in client-side code. This is **not production authentication**: local data and client code can be inspected or modified, sessions are not shared across browsers/devices, and there is no server-side authorization or business-data management.
+- Clear the browser's Optiora localStorage entries to reset the demo accounts.

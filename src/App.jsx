@@ -22,6 +22,7 @@ import Footer from "./components/Footer";
 import About from "./pages/About";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import Admin from "./pages/Admin";
 
 function Home() {
   const [contactOpen, setContactOpen] = useState(false);
@@ -81,6 +82,7 @@ function App() {
         {/* Authentication */}
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/admin" element={<Admin />} />
 
         {/* Terms of Service */}
         <Route path="/terms" element={<Terms />} />

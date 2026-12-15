@@ -9,6 +9,7 @@ import {
   Lock,
 } from "lucide-react";
 import { useState } from "react";
+import { registerAccount } from "../lib/localAuth";
 
 export default function Register() {
   const navigate = useNavigate();
@@ -23,6 +24,8 @@ export default function Register() {
     confirmPassword: "",
     terms: false,
   });
+  const [error, setError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -33,23 +36,32 @@ export default function Register() {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
 
     if (formData.password !== formData.confirmPassword) {
-      alert("Passwords do not match!");
+      setError("Passwords do not match.");
       return;
     }
 
     if (!formData.terms) {
-      alert("Please accept the Terms & Conditions.");
+      setError("Please accept the Terms & Conditions.");
       return;
     }
 
-    console.log(formData);
-
-    alert("Registration successful!");
-    navigate("/login");
+    setIsSubmitting(true);
+    try {
+      await registerAccount(formData);
+      navigate("/login", {
+        replace: true,
+        state: { message: "Account created. You can now log in." },
+      });
+    } catch (submitError) {
+      setError(submitError.message || "Unable to create your account. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -88,7 +100,16 @@ export default function Register() {
               <p className="mt-2 text-sm text-gray-400">
                 Start your 2-month free trial with Optiora.
               </p>
+              <p className="mt-2 text-xs text-cyan-700">
+                New registrations are standard accounts. Admins can sign in through Admin Control.
+              </p>
             </div>
+
+            {error && (
+              <p role="alert" className="mb-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-700">
+                {error}
+              </p>
+            )}
 
             <form onSubmit={handleSubmit} className="space-y-4">
 
@@ -208,9 +229,10 @@ export default function Register() {
               {/* Button */}
               <button
                 type="submit"
+                disabled={isSubmitting}
                 className="mt-2 w-full rounded-xl bg-cyan-400 py-3.5 text-sm font-semibold text-black transition hover:bg-cyan-300"
               >
-                Create Account
+                {isSubmitting ? "Creating account..." : "Create Account"}
               </button>
 
             </form>

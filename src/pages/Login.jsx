@@ -1,16 +1,22 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import {
   ArrowLeft,
   Mail,
   Lock,
 } from "lucide-react";
 import { useState } from "react";
+import { signIn } from "../lib/localAuth";
+
+const DASHBOARD_URL = "https://optiora-puce.vercel.app";
 
 export default function Login() {
+  const location = useLocation();
   const [formData, setFormData] = useState({
     email: "",
     password: "",
   });
+  const [error, setError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -19,14 +25,19 @@ export default function Login() {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    console.log(formData);
-
-    //alert("Login successful! Dashboard will be connected next.");
-
-      window.location.href = "https://optiora-puce.vercel.app";
+    setError("");
+    setIsSubmitting(true);
+    try {
+      await signIn(formData.email, formData.password);
+      window.location.assign(DASHBOARD_URL);
+    } catch (submitError) {
+      setError(submitError.message || "Unable to log in. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -79,10 +90,21 @@ export default function Login() {
               </h1>
 
               <p className="mt-2 text-sm text-violet-700">
-                Login to continue to your Optiora dashboard.
+                Login to continue to your dashboard.
               </p>
 
             </div>
+
+            {location.state?.message && (
+              <p role="status" className="mb-5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700">
+                {location.state.message}
+              </p>
+            )}
+            {error && (
+              <p role="alert" className="mb-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-700">
+                {error}
+              </p>
+            )}
 
             <form
               onSubmit={handleSubmit}
@@ -162,9 +184,10 @@ export default function Login() {
 
               <button
                 type="submit"
+                disabled={isSubmitting}
                 className="w-full rounded-xl bg-cyan-400 py-3.5 text-sm font-semibold text-black shadow-lg shadow-cyan-400/10 transition hover:bg-cyan-300 hover:shadow-cyan-400/20"
               >
-                Login
+                {isSubmitting ? "Signing in..." : "Login"}
               </button>
 
             </form>
