@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
   Mail,
@@ -10,6 +10,7 @@ import { signIn } from "../lib/localAuth";
 const DASHBOARD_URL = "https://optiora-puce.vercel.app";
 
 export default function Login() {
+  const navigate = useNavigate();
   const location = useLocation();
   const [formData, setFormData] = useState({
     email: "",
@@ -31,8 +32,12 @@ export default function Login() {
     setError("");
     setIsSubmitting(true);
     try {
-      await signIn(formData.email, formData.password);
-      window.location.assign(DASHBOARD_URL);
+      const user = await signIn(formData.email, formData.password);
+      if (user.role === "admin") {
+        navigate("/admin", { replace: true });
+      } else {
+        window.location.assign(DASHBOARD_URL);
+      }
     } catch (submitError) {
       setError(submitError.message || "Unable to log in. Please try again.");
     } finally {

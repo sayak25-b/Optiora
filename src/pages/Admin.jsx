@@ -3,6 +3,7 @@ import { Navigate, Link, useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
   Edit3,
+  ExternalLink,
   LogOut,
   Search,
   ShieldCheck,
@@ -129,6 +130,15 @@ export default function Admin() {
           </div>
           <div className="flex items-center gap-3">
             <span className="hidden text-sm text-slate-400 sm:inline">{admin.name}</span>
+            <a
+              href="https://optiora-puce.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg bg-cyan-400 px-3 py-2 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300"
+            >
+              <ExternalLink size={16} />
+              Open dashboard
+            </a>
             <button
               type="button"
               onClick={handleSignOut}
