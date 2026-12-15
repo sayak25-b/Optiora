@@ -442,7 +442,8 @@ function FAQ() {
       {/* Footer */}
       <footer className="relative z-10 border-t border-slate-200 bg-white px-6 py-8 lg:px-8 ">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 text-xs text-slate-500 sm:flex-row">
-          <p className="text-slate-500">
+          <p className="flex items-center gap-2 text-slate-500">
+            <img src="/logo.png" alt="Optiora logo" className="h-7 w-7 rounded-md object-contain" />
             © 2026 Optiora. All rights reserved.
           </p>
 

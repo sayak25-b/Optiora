@@ -104,8 +104,9 @@ function PrivacyPolicy() {
       {/* Navbar */}
       <header className="border-b border-slate-200 bg-white/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-8">
-          <Link to="/" className="text-xl font-bold tracking-tight">
-            <span className="text-cyan-400">◉</span> Optiora.
+          <Link to="/" className="inline-flex items-center gap-2 text-xl font-bold tracking-tight">
+            <img src="/logo.png" alt="Optiora logo" className="h-9 w-9 rounded-lg object-contain" />
+            <span>Optiora.</span>
           </Link>
 
           <nav className="hidden items-center gap-8 text-sm text-slate-600 md:flex">
@@ -308,8 +309,9 @@ function LegalFooter() {
       <div className="mx-auto max-w-7xl px-6 py-10 lg:px-8">
         <div className="flex flex-col justify-between gap-6 sm:flex-row">
           <div>
-            <div className="text-lg font-bold">
-              <span className="text-cyan-400">◉</span> Optiora.
+            <div className="flex items-center gap-2 text-lg font-bold">
+              <img src="/logo.png" alt="Optiora logo" className="h-8 w-8 rounded-lg object-contain" />
+              <span>Optiora.</span>
             </div>
 
             <p className="mt-2 max-w-xs text-xs leading-5 text-slate-500">

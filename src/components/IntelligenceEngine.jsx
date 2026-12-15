@@ -53,7 +53,7 @@ function IntelligenceEngine() {
         <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-cyan-200 bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-cyan-800">
-              <Sparkles size={14} />
+              <img src="/logo.png" alt="Optiora logo" className="h-5 w-5 rounded object-contain" />
               Inside Optiora
             </span>
 

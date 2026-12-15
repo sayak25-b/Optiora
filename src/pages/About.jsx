@@ -684,7 +684,8 @@ export default function About() {
       {/* Footer */}
       <footer className="border-t border-slate-200 bg-white px-5 py-7 sm:px-8 lg:px-10">
         <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
-          <p className="text-sm text-slate-500">
+          <p className="flex items-center gap-2 text-sm text-slate-500">
+            <img src="/logo.png" alt="Optiora logo" className="h-7 w-7 rounded-md object-contain" />
             © {new Date().getFullYear()} Optiora. All rights reserved.
           </p>
           <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-slate-500">

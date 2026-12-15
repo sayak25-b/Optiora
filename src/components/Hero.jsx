@@ -14,7 +14,6 @@ import {
   Users,
   Package,
   Boxes,
-  Brain,
   Bell,
   LayoutDashboard,
   ShoppingCart,
@@ -71,7 +70,7 @@ function DashboardPreview() {
         <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <div className="flex items-center gap-2">
             <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-violet-500 text-white">
-              <Brain size={18} />
+              <img src="/logo.png" alt="Optiora logo" className="h-8 w-8 rounded-xl object-contain" />
             </div>
             <span className="font-bold tracking-tight text-slate-900">
               Optiora<span className="text-cyan-500">.</span>

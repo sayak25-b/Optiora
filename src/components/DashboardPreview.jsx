@@ -53,9 +53,11 @@ function DashboardPreview() {
             {/* Top bar */}
             <div className="flex items-center justify-between border-b border-slate-100 px-4 py-4 sm:px-6">
               <div className="flex items-center gap-2">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-500 to-violet-500 text-white">
-                  <Sparkles size={17} />
-                </div>
+                <img
+                  src="/logo.png"
+                  alt="Optiora logo"
+                  className="h-8 w-8 rounded-lg object-contain"
+                />
                 <span className="font-bold text-slate-900">
                   Optiora<span className="text-cyan-500">.</span>
                 </span>

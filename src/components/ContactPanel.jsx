@@ -112,9 +112,11 @@ export default function ContactPanel({ isOpen, onClose }) {
           {/* Header */}
           <div className="flex items-center justify-between border-b border-slate-200 pb-6">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-100 bg-cyan-50">
-                <span className="text-xl font-bold text-cyan-700">O</span>
-              </div>
+              <img
+                src="/logo.png"
+                alt="Optiora logo"
+                className="h-11 w-11 rounded-xl object-contain"
+              />
 
               <div>
                 <h2 className="text-xl font-bold tracking-tight text-slate-900">

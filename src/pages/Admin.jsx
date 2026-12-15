@@ -120,9 +120,7 @@ export default function Admin() {
       <header className="border-b border-white/10 bg-slate-900/80">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-5 sm:px-8">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/10 text-cyan-300">
-              <ShieldCheck size={23} />
-            </div>
+            <img src="/logo.png" alt="Optiora logo" className="h-11 w-11 rounded-xl object-contain" />
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">Optiora</p>
               <h1 className="text-lg font-semibold">Admin console</h1>

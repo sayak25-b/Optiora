@@ -164,9 +164,10 @@ export default function Blog() {
             Back to Optiora
           </Link>
 
-          <div className="text-xl font-bold">
-            Optiora<span className="text-cyan-400">.</span>
-          </div>
+          <Link to="/" className="inline-flex items-center gap-2 text-xl font-bold text-white">
+            <img src="/logo.png" alt="Optiora logo" className="h-9 w-9 rounded-lg object-contain" />
+            <span>Optiora<span className="text-cyan-400">.</span></span>
+          </Link>
 
         </div>
       </header>
@@ -541,11 +542,9 @@ export default function Blog() {
 
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row">
 
-          <Link
-            to="/"
-            className="text-xl font-bold text-white"
-          >
-            Optiora<span className="text-cyan-400">.</span>
+          <Link to="/" className="inline-flex items-center gap-2 text-xl font-bold text-white">
+            <img src="/logo.png" alt="Optiora logo" className="h-9 w-9 rounded-lg object-contain" />
+            <span>Optiora<span className="text-cyan-400">.</span></span>
           </Link>
 
           <p className="text-xs text-gray-600">

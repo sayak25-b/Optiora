@@ -180,14 +180,17 @@ function SupportPanel({
           {/* HEADER */}
 
           <div className="flex items-center justify-between border-b border-white/10 bg-[#030712]/40 px-6 py-5 backdrop-blur-md sm:px-8">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">
-                Optiora Support
-              </p>
+            <div className="flex items-center gap-3">
+              <img src="/logo.png" alt="Optiora logo" className="h-10 w-10 rounded-lg object-contain" />
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">
+                  Optiora Support
+                </p>
 
-              <h2 className="mt-1 text-xl font-bold sm:text-2xl">
-                How can we help?
-              </h2>
+                <h2 className="mt-1 text-xl font-bold sm:text-2xl">
+                  How can we help?
+                </h2>
+              </div>
             </div>
 
             <button

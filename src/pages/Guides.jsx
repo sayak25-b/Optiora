@@ -27,11 +27,14 @@ function SalesDashboardVisual() {
 
       {/* Dashboard Header */}
       <div className="relative mb-4 flex items-center justify-between">
-        <div>
-          <p className="text-[10px] text-slate-500">Optiora</p>
-          <h3 className="text-sm font-semibold text-slate-900">
-            Sales Analytics
-          </h3>
+        <div className="flex items-center gap-2">
+          <img src="/logo.png" alt="Optiora logo" className="h-7 w-7 rounded-md object-contain" />
+          <div>
+            <p className="text-[10px] text-slate-500">Optiora</p>
+            <h3 className="text-sm font-semibold text-slate-900">
+              Sales Analytics
+            </h3>
+          </div>
         </div>
 
         <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[10px] text-slate-600">
