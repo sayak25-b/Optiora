@@ -75,7 +75,7 @@ function DashboardPreview() {
                 </div>
                 <Bell size={18} className="text-slate-500" />
                 <div className="flex h-8 w-8 items-center justify-center rounded-full bg-violet-100 text-xs font-bold text-violet-700">
-                  S
+                  R
                 </div>
               </div>
             </div>

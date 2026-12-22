@@ -87,7 +87,7 @@ function DashboardPreview() {
           <div className="flex items-center gap-3">
             <Bell size={17} className="text-slate-500" />
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-cyan-100 to-violet-100 text-xs font-bold text-slate-700">
-              S
+              R
             </div>
           </div>
         </div>
@@ -101,6 +101,7 @@ function DashboardPreview() {
               { icon: Users, label: "Customers" },
               { icon: Package, label: "Products" },
               { icon: Boxes, label: "Inventory" },
+              { icon: Boxes, label: "AI Insights" },
               { icon: Settings, label: "Settings" },
             ].map(({ icon: Icon, label }, index) => (
               <div
@@ -320,7 +321,7 @@ function Hero() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
               to="/register"
-              className="group inline-flex items-center justify-center gap-3 rounded-full bg-gradient-to-r from-cyan-600 to-teal-500 px-7 py-4 text-sm font-bold text-white shadow-lg shadow-cyan-600/20 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-cyan-600/25"
+              className="group inline-flex items-center justify-center gap-3 rounded-full bg-gradient-to-r from-green-600 to-yellow-600 px-7 py-4 text-sm font-bold text-white shadow-lg shadow-cyan-600/20 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-cyan-600/25"
             >
               Explore Optiora
               <ArrowRight

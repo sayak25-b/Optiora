@@ -329,7 +329,7 @@ export default function Register() {
 
                   <div>
                     <p className="text-2xl font-bold text-white">
-                      2 Months
+                      6 Months
                     </p>
 
                     <p className="mt-1 text-xs text-gray-500">
