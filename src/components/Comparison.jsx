@@ -9,6 +9,7 @@ import {
   ArrowRight,
   CheckCircle2,
 } from "lucide-react";
+import { useLanguage } from "../lib/LanguageContext";
 
 const stages = [
   {
@@ -41,6 +42,7 @@ const stages = [
 ];
 
 function Comparison() {
+  const { t } = useLanguage();
   return (
     <section className="relative overflow-hidden bg-white px-5 py-20 sm:px-8 sm:py-28">
       <div className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-cyan-100/60 blur-[100px]" />
@@ -49,19 +51,18 @@ function Comparison() {
       <div className="relative mx-auto max-w-7xl">
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center rounded-full border border-cyan-100 bg-cyan-50 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-cyan-700">
-            From Data to Direction
+            {t("comparisonTag")}
           </span>
 
           <h2 className="mt-5 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-            Numbers Don't Tell the
+            {t("comparisonTitle1")}
             <span className="block bg-gradient-to-r from-cyan-600 to-violet-600 bg-clip-text text-transparent">
-              Whole Story.
+              {t("comparisonTitle2")}
             </span>
           </h2>
 
           <p className="mt-5 text-base leading-7 text-slate-600 sm:text-lg">
-            Your business already generates valuable data. Optiora helps you
-            understand the past, explore what's next, and decide where to focus.
+            {t("comparisonDescription")}
           </p>
         </div>
 

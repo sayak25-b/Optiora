@@ -11,9 +11,11 @@ import {
   Sparkles,
   ArrowRight,
 } from "lucide-react";
+import { useLanguage } from "../lib/LanguageContext";
 
 function Footer({ onContactClick, onSupportClick }) {
   const currentYear = new Date().getFullYear();
+  const { t } = useLanguage();
 
   const companyLinks = [
     { label: "About Us", to: "/about" },
@@ -59,16 +61,15 @@ function Footer({ onContactClick, onSupportClick }) {
             <div className="max-w-2xl">
               <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-200 bg-white px-3 py-1.5 text-xs font-semibold text-cyan-800">
                 <Sparkles size={14} />
-                Make smarter business decisions
+                {t("footerCtaTag")}
               </div>
 
               <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                Ready to understand your business better?
+                {t("footerCtaTitle")}
               </h2>
 
               <p className="mt-3 max-w-xl text-sm leading-6 text-slate-600 sm:text-base">
-                Explore a smarter way to understand your data, predict trends,
-                and discover opportunities for growth with Optiora.
+                {t("footerCtaDescription")}
               </p>
             </div>
 
@@ -76,7 +77,7 @@ function Footer({ onContactClick, onSupportClick }) {
               to="/register"
               className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-slate-900/10 transition hover:-translate-y-0.5 hover:bg-cyan-700"
             >
-              Get Started
+              {t("getStarted")}
               <ArrowRight size={17} />
             </Link>
           </div>
@@ -138,7 +139,7 @@ function Footer({ onContactClick, onSupportClick }) {
 
           {/* Company */}
           <div>
-            <h3 className="text-sm font-bold text-slate-900">Company</h3>
+            <h3 className="text-sm font-bold text-slate-900">{t("company")}</h3>
 
             <ul className="mt-5 space-y-4">
               {companyLinks.map((item) => (
@@ -161,7 +162,7 @@ function Footer({ onContactClick, onSupportClick }) {
                   onClick={onContactClick}
                   className="text-sm text-slate-600 transition hover:text-cyan-700"
                 >
-                  Contact Us
+                  {t("contactUs")}
                 </button>
               </li>
               
@@ -172,7 +173,7 @@ function Footer({ onContactClick, onSupportClick }) {
     rel="noreferrer"
     className="text-sm text-slate-600 transition hover:text-cyan-700"
   >
-    Give Feedback
+    {t("giveFeedback")}
   </a>
 </li>
 
@@ -183,7 +184,7 @@ function Footer({ onContactClick, onSupportClick }) {
           
 
           <div>
-            <h3 className="text-sm font-bold text-slate-900">Resources</h3>
+            <h3 className="text-sm font-bold text-slate-900">{t("resources")}</h3>
 
             
 
@@ -195,7 +196,7 @@ function Footer({ onContactClick, onSupportClick }) {
     rel="noreferrer"
     className="text-sm text-slate-600 transition hover:text-cyan-700"
   >
-    Documentation
+    {t("documentation")}
   </a>
 </li>
               {resourceLinks.map((item) => (
@@ -217,7 +218,7 @@ function Footer({ onContactClick, onSupportClick }) {
                   className="inline-flex items-center gap-2 text-sm text-slate-600 transition hover:text-cyan-700"
                 >
                   <MessageCircle size={15} />
-                  Support Center
+                  {t("supportCenter")}
                 </button>
               </li>
             </ul>
@@ -237,7 +238,7 @@ function Footer({ onContactClick, onSupportClick }) {
         {/* Bottom bar */}
         <div className="flex flex-col gap-4 border-t border-slate-200 py-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs leading-5 text-slate-500">
-            © {currentYear} Optiora. All rights reserved.
+            © {currentYear} Optiora. {t("allRightsReserved")}
           </p>
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -245,14 +246,14 @@ function Footer({ onContactClick, onSupportClick }) {
               to="/privacy-policy"
               className="text-xs text-slate-500 transition hover:text-cyan-700"
             >
-              Privacy
+              {t("privacy")}
             </Link>
 
             <Link
               to="/terms"
               className="text-xs text-slate-500 transition hover:text-cyan-700"
             >
-              Terms
+              {t("terms")}
             </Link>
 
             <button
@@ -260,7 +261,7 @@ function Footer({ onContactClick, onSupportClick }) {
               onClick={onSupportClick}
               className="text-xs text-slate-500 transition hover:text-cyan-700"
             >
-              Help & Support
+              {t("helpSupport")}
             </button>
 
             <a

@@ -8,6 +8,7 @@ import {
   Sparkles,
   MessageCircle,
 } from "lucide-react";
+import { useLanguage } from "../lib/LanguageContext";
 
 const steps = [
   {
@@ -41,6 +42,7 @@ const steps = [
 ];
 
 function IntelligenceEngine() {
+  const { t } = useLanguage();
   return (
     <section
       id="intelligence"
@@ -54,18 +56,16 @@ function IntelligenceEngine() {
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-cyan-200 bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-cyan-800">
               <img src="/logo.png" alt="Optiora logo" className="h-5 w-5 rounded object-contain" />
-              Inside Optiora
+              {t("intelligenceTag")}
             </span>
 
             <h2 className="mt-6 text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-              Turn Raw Data Into
-              <span className="block text-cyan-700">Meaningful Insight.</span>
+              {t("intelligenceTitle1")}
+              <span className="block text-cyan-700">{t("intelligenceTitle2")}</span>
             </h2>
 
             <p className="mt-5 max-w-xl text-base leading-7 text-slate-600">
-              Business intelligence shouldn't feel complicated. Optiora brings
-              your information together and helps you explore the patterns
-              behind your business performance.
+              {t("intelligenceDescription")}
             </p>
 
             <div className="mt-8 rounded-2xl border border-white bg-white/80 p-5 shadow-sm">

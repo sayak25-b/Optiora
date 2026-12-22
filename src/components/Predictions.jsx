@@ -7,6 +7,7 @@ import {
   Sparkles,
   Activity,
 } from "lucide-react";
+import { useLanguage } from "../lib/LanguageContext";
 
 const predictionTypes = [
   {
@@ -39,6 +40,7 @@ const predictionTypes = [
 ];
 
 function Predictions() {
+  const { t } = useLanguage();
   return (
     <section
       id="predictions"
@@ -52,18 +54,16 @@ function Predictions() {
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-violet-100 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-wider text-violet-700">
               <Activity size={14} />
-              Predictive Analytics
+              {t("predictionTag")}
             </span>
 
             <h2 className="mt-6 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-              Don't Just Look Back.
-              <span className="block text-violet-700">Explore What's Next.</span>
+              {t("predictionTitle1")}
+              <span className="block text-violet-700">{t("predictionTitle2")}</span>
             </h2>
 
             <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
-              Machine learning can help uncover patterns in historical data and
-              estimate possible future outcomes, giving you a better starting
-              point for planning.
+              {t("predictionDescription")}
             </p>
           </div>
 

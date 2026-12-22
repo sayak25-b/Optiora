@@ -13,6 +13,7 @@ import {
   Sparkles,
   ArrowUpRight,
 } from "lucide-react";
+import { useLanguage } from "../lib/LanguageContext";
 
 const stats = [
   { title: "Total Sales", value: "₹2.84L", change: "+18.4%", up: true },
@@ -23,6 +24,7 @@ const stats = [
 const chartBars = [32, 44, 39, 57, 46, 68, 53, 75, 61, 86, 70, 96];
 
 function DashboardPreview() {
+  const { t } = useLanguage();
   return (
     <section
       id="how-it-works"
@@ -31,17 +33,16 @@ function DashboardPreview() {
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-3xl text-center">
           <span className="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-wider text-cyan-700">
-            Your Business, Clearly
+            {t("dashboardTag")}
           </span>
 
           <h2 className="mt-6 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-            See What Matters.
-            <span className="block text-cyan-700">Know Where to Focus.</span>
+            {t("dashboardTitle1")}
+            <span className="block text-cyan-700">{t("dashboardTitle2")}</span>
           </h2>
 
           <p className="mt-5 text-base leading-7 text-slate-600 sm:text-lg">
-            Bring essential business metrics, performance trends and AI-powered
-            insights together in one organized view.
+            {t("dashboardDescription")}
           </p>
         </div>
 

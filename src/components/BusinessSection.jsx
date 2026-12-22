@@ -12,6 +12,7 @@ import {
   Sparkles,
   CheckCircle2,
 } from "lucide-react";
+import { useLanguage } from "../lib/LanguageContext";
 
 const businesses = [
   {
@@ -70,6 +71,7 @@ const businesses = [
 
 function BusinessSection() {
   const [activeBusiness, setActiveBusiness] = useState("retail");
+  const { t } = useLanguage();
 
   const selected =
     businesses.find((business) => business.id === activeBusiness) ??
@@ -89,19 +91,18 @@ function BusinessSection() {
         <div className="max-w-3xl">
           <span className="inline-flex items-center gap-2 rounded-full border border-violet-100 bg-violet-50 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-violet-700">
             <Sparkles size={14} />
-            Built for Growing Businesses
+            {t("businessTag")}
           </span>
 
           <h2 className="mt-6 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-            Every Business Is Different.
+            {t("businessTitle1")}
             <span className="block text-violet-700">
-              Insights Should Be Relevant.
+              {t("businessTitle2")}
             </span>
           </h2>
 
           <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
-            From local shops to growing retail businesses, Optiora helps you
-            explore the information that matters to your operations.
+            {t("businessDescription")}
           </p>
         </div>
 

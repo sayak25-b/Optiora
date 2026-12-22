@@ -24,6 +24,7 @@ import {
   AlertTriangle,
   CheckCircle2,
 } from "lucide-react";
+import { useLanguage } from "../lib/LanguageContext";
 
 const metrics = [
   {
@@ -57,6 +58,7 @@ const metrics = [
 ];
 
 function DashboardPreview() {
+  const { t } = useLanguage();
   const bars = [30, 42, 35, 52, 44, 62, 49, 75, 59, 83, 70, 95];
 
   return (
@@ -80,7 +82,7 @@ function DashboardPreview() {
           <div className="hidden max-w-[220px] flex-1 items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 sm:flex">
             <Search size={14} className="text-slate-400" />
             <span className="text-xs text-slate-400">
-              Search your business...
+              {t("searchBusiness")}
             </span>
           </div>
 
@@ -96,13 +98,13 @@ function DashboardPreview() {
           {/* Sidebar */}
           <aside className="space-y-4 border-r border-slate-100 pr-2 sm:pr-3">
             {[
-              { icon: LayoutDashboard, label: "Dashboard" },
-              { icon: ShoppingCart, label: "Sales" },
-              { icon: Users, label: "Customers" },
-              { icon: Package, label: "Products" },
-              { icon: Boxes, label: "Inventory" },
-              { icon: Boxes, label: "AI Insights" },
-              { icon: Settings, label: "Settings" },
+              { icon: LayoutDashboard, label: t("dashboard") },
+              { icon: ShoppingCart, label: t("sales") },
+              { icon: Users, label: t("customers") },
+              { icon: Package, label: t("products") },
+              { icon: Boxes, label: t("inventory") },
+              { icon: Boxes, label: t("aiInsights") },
+              { icon: Settings, label: t("settings") },
             ].map(({ icon: Icon, label }, index) => (
               <div
                 key={label}
@@ -124,10 +126,10 @@ function DashboardPreview() {
           <div className="min-w-0">
             <div className="mb-4">
               <p className="text-base font-bold text-slate-900 sm:text-lg">
-                Good morning , Ritam! 👋
+                {t("goodMorning")} 👋
               </p>
               <p className="mt-1 text-[11px] text-slate-500 sm:text-xs">
-                Here's what's happening with your business.
+                {t("businessStatus")}
               </p>
             </div>
 
@@ -235,7 +237,7 @@ function DashboardPreview() {
           <TrendingUp size={20} />
         </div>
         <div>
-          <p className="text-[10px] text-slate-500">Sales growth</p>
+          <p className="text-[10px] text-slate-500">{t("salesGrowth")}</p>
           <p className="text-lg font-bold text-slate-900">+18.4%</p>
         </div>
       </div>
@@ -244,10 +246,10 @@ function DashboardPreview() {
       <div className="absolute -right-2 top-28 hidden rounded-2xl border border-white bg-white/95 p-4 shadow-xl sm:block md:-right-7">
         <div className="flex items-center gap-2 text-violet-600">
           <TrendingUp size={18} />
-          <span className="text-xs font-semibold">Forecast</span>
+          <span className="text-xs font-semibold">{t("forecast")}</span>
         </div>
         <p className="mt-2 text-2xl font-bold text-slate-900">+18%</p>
-        <p className="mt-1 text-[10px] text-slate-500">Expected next month</p>
+        <p className="mt-1 text-[10px] text-slate-500">{t("expectedNextMonth")}</p>
       </div>
 
       {/* Floating inventory card */}
@@ -257,9 +259,9 @@ function DashboardPreview() {
         </div>
         <div>
           <p className="text-[10px] font-semibold text-slate-800">
-            Inventory alert
+            {t("inventoryAlert")}
           </p>
-          <p className="text-[10px] text-slate-500">3 products need attention</p>
+          <p className="text-[10px] text-slate-500">{t("productsNeedAttention")}</p>
         </div>
       </div>
     </div>
@@ -267,6 +269,7 @@ function DashboardPreview() {
 }
 
 function Hero() {
+  const { t } = useLanguage();
   return (
     <section
       id="home"
@@ -298,24 +301,22 @@ function Hero() {
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-sky-100 bg-white/80 px-4 py-2 shadow-sm">
             <Sparkles size={15} className="text-cyan-600" />
             <span className="text-xs font-semibold tracking-wide text-sky-700 sm:text-sm">
-              AI-Powered Business Analytics
+              {t("heroTag")}
             </span>
           </div>
 
           <h1 className="text-4xl font-extrabold leading-[1.12] tracking-tight text-[#0F172A] sm:text-5xl md:text-6xl lg:text-[58px]">
-            Smarter Insights.
+            {t("heroTitle1")}
             <br />
-            Stronger Decisions.
+            {t("heroTitle2")}
             <br />
             <span className="bg-gradient-to-r from-cyan-500 via-blue-500 to-violet-600 bg-clip-text text-transparent">
-              Greater Growth.
+              {t("heroTitle3")}
             </span>
           </h1>
 
           <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
-            Turn your business data into predictions and actionable insights
-            with Optiora. Understand what happened, anticipate what's next,
-            and make smarter decisions for a stronger tomorrow.
+            {t("heroDescription")}
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -323,7 +324,7 @@ function Hero() {
               to="/register"
               className="group inline-flex items-center justify-center gap-3 rounded-full bg-gradient-to-r from-green-600 to-yellow-600 px-7 py-4 text-sm font-bold text-white shadow-lg shadow-cyan-600/20 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-cyan-600/25"
             >
-              Explore Optiora
+              {t("explore")}
               <ArrowRight
                 size={18}
                 className="transition-transform group-hover:translate-x-1"
@@ -337,13 +338,13 @@ function Hero() {
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-100">
                 <Play size={12} fill="currentColor" />
               </span>
-              See How It Works
+              {t("seeHow")}
             </a>
           </div>
 
 <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-4 text-sm text-slate-500">
   <span className="font-medium text-slate-400">
-    Built with
+    {t("builtWith")}
   </span>
 
   <span className="flex items-center gap-2 font-semibold text-sky-600">

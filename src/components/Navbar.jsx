@@ -1,14 +1,16 @@
 import { useState } from "react";
-import { ArrowRight, Mail, Menu, Phone, ShieldCheck, X } from "lucide-react";
+import { ArrowRight, Globe2, Mail, Menu, Phone, ShieldCheck, X } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 
 import Logo from "./Logo";
 import { getCurrentUser, signOut } from "../lib/localAuth";
+import { useLanguage } from "../lib/LanguageContext";
 
 function Navbar() {
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [user, setUser] = useState(() => getCurrentUser());
+  const { language, setLanguage, t } = useLanguage();
 
   const handleSignOut = () => {
     signOut();
@@ -19,15 +21,15 @@ function Navbar() {
 
   const links = [
     {
-      label: "Product",
+      label: t("product"),
       href: "#product",
     },
     {
-      label: "How It Works",
+      label: t("howItWorks"),
       href: "#how-it-works",
     },
     {
-      label: "Intelligence",
+      label: t("intelligence"),
       href: "#intelligence",
     },
     /**{
@@ -35,7 +37,7 @@ function Navbar() {
       href: "#pricing",
     },**/
     {
-      label: "About",
+      label: t("about"),
       href: "/#businesses",
     },
   ];
@@ -59,7 +61,7 @@ function Navbar() {
             className="inline-flex items-center gap-1.5 rounded-md border border-cyan-400/30 bg-cyan-400/10 px-2.5 py-1.5 font-semibold text-cyan-200 transition hover:border-cyan-300/60 hover:bg-cyan-400/20"
           >
             <ShieldCheck size={14} />
-            Admin Control
+            {t("adminControl")}
           </Link>
         </div>
       </div>
@@ -67,9 +69,7 @@ function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-2.5 lg:px-8">
 
         {/* Logo */}
-        <Link to="/">
-          <Logo />
-        </Link>
+        <Logo />
 
         {/* Desktop Navigation */}
         <div className="hidden items-center gap-10 md:flex">
@@ -88,21 +88,34 @@ function Navbar() {
 
         {/* Right Side */}
         <div className="hidden items-center gap-5 md:flex">
+          <label className="relative inline-flex items-center gap-1.5 text-slate-100">
+            <Globe2 size={15} aria-hidden="true" />
+            <span className="sr-only">Language</span>
+            <select
+              value={language}
+              onChange={(event) => setLanguage(event.target.value)}
+              aria-label="Select language"
+              className="cursor-pointer rounded-md border border-white/20 bg-slate-950/40 px-2 py-1.5 text-xs font-semibold text-white outline-none"
+            >
+              <option value="en" className="text-slate-900">English</option>
+              <option value="bn" className="text-slate-900">বাংলা</option>
+            </select>
+          </label>
 
           {user ? (
             <button type="button" onClick={handleSignOut} className="text-sm text-slate-100 transition hover:text-white">
-              Sign out
+              {t("signOut")}
             </button>
           ) : (
             <>
               <Link to="/login" className="text-sm text-slate-100 transition hover:text-white">
-                Login
+                {t("login")}
               </Link>
               <Link
                 to="/register"
                 className="flex items-center gap-2 rounded-lg bg-gradient-to-r from-green-600 to-yellow-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-900/30 transition hover:scale-105"
               >
-                Get Started
+                {t("getStarted")}
                 <ArrowRight size={16} />
               </Link>
             </>
@@ -129,6 +142,19 @@ function Navbar() {
         <div className="border-t border-white/10 bg-slate-950 px-4 py-4 md:hidden">
 
           <div className="flex flex-col gap-5">
+            <label className="inline-flex w-fit items-center gap-2 text-slate-300">
+              <Globe2 size={16} aria-hidden="true" />
+              <span className="text-sm">Language</span>
+              <select
+                value={language}
+                onChange={(event) => setLanguage(event.target.value)}
+                aria-label="Select language"
+                className="rounded-md border border-white/20 bg-slate-900 px-2 py-1.5 text-sm text-white"
+              >
+                <option value="en">English</option>
+                <option value="bn">বাংলা</option>
+              </select>
+            </label>
 
             {links.map((link) => (
               <a
@@ -143,12 +169,12 @@ function Navbar() {
 
             {user?.role === "admin" && (
               <Link to="/admin" onClick={() => setMobileOpen(false)} className="text-cyan-200 hover:text-white">
-                Admin console
+                {t("adminConsole")}
               </Link>
             )}
             {user ? (
               <button type="button" onClick={handleSignOut} className="w-fit text-left text-slate-100 hover:text-cyan-400">
-                Sign out
+                {t("signOut")}
               </button>
             ) : (
               <>
@@ -157,14 +183,14 @@ function Navbar() {
                   onClick={() => setMobileOpen(false)}
                   className="text-slate-100 hover:text-cyan-400"
                 >
-                  Login
+                  {t("login")}
                 </Link>
                 <Link
                   to="/register"
                   onClick={() => setMobileOpen(false)}
                   className="flex w-fit items-center gap-2 rounded-lg bg-violet-600 px-4.5 py-2.5 font-semibold text-white"
                 >
-                  Get Started
+                  {t("getStarted")}
                   <ArrowRight size={16} />
                 </Link>
               </>
